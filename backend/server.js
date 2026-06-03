@@ -1,16 +1,16 @@
-const express      = require('express');
-const session      = require('express-session');
-const cors         = require('cors');
-const helmet       = require('helmet');
-const rateLimit    = require('express-rate-limit');
-const xssClean     = require('xss-clean');
-const hpp          = require('hpp');
+const express = require('express');
+const session = require('express-session');
+const cors = require('cors');
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
+const xssClean = require('xss-clean');
+const hpp = require('hpp');
 
-const authRoutes     = require('./routes/authRoutes');
+const authRoutes = require('./routes/authRoutes');
 const employeeRoutes = require('./routes/employeeRoutes');
-const deptRoutes     = require('./routes/departmentRoutes');
-const posRoutes      = require('./routes/positionRoutes');
-const reportRoutes   = require('./routes/reportRoutes');
+const deptRoutes = require('./routes/departmentRoutes');
+const posRoutes = require('./routes/positionRoutes');
+const reportRoutes = require('./routes/reportRoutes');
 
 const app = express();
 
@@ -61,11 +61,11 @@ app.use('/api/auth/login', rateLimit({
 }));
 
 // ── Routes
-app.use('/api/auth',        authRoutes);
-app.use('/api/employees',   employeeRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/employees', employeeRoutes);
 app.use('/api/departments', deptRoutes);
-app.use('/api/positions',   posRoutes);
-app.use('/api/reports',     reportRoutes);
+app.use('/api/positions', posRoutes);
+app.use('/api/reports', reportRoutes);
 
 // ── Global error handler
 app.use((err, req, res, next) => {
@@ -73,4 +73,4 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: 'Internal server error' });
 });
 
-app.listen(5000, () => console.log('HRMS server running on http://localhost:5000'));
+app.listen(9000, () => console.log('HRMS server running on http://localhost:9000'));
